@@ -13,6 +13,8 @@ source:
 
 build:
   number: 4
+  # no pyarrow builds for riscv + nogil
+  skip: true  # [riscv64 and is_freethreading]
   missing_dso_whitelist:
     - /usr/lib/libresolv.9.dylib  # [osx]
     - /usr/lib64/libgcc_s.so.1  # [linux]
