@@ -1,5 +1,5 @@
 {% set tests_to_skip = "_not_a_real_test" %}
-{% set version = "0.23.3" %}
+{% set version = "1.0.0" %}
 
 package:
   name: tokenizers
@@ -7,12 +7,12 @@ package:
 
 source:
   url: https://github.com/huggingface/tokenizers/archive/refs/tags/v{{ version }}.tar.gz
-  sha256: 2a0ff80c61f263cca608264a99b43dd487a3194a362d20c31193bc083e16a46b
+  sha256: 5c1a69a4fcee9e776827a6f576da8c79ca97bc8ff720f1f35102c39334c80749
   patches:
     - patches/0001-don-t-fork-on-windows.patch  # [win]
 
 build:
-  number: 4
+  number: 0
   # no pyarrow builds for riscv + nogil
   skip: true  # [riscv64 and is_freethreading]
   missing_dso_whitelist:
