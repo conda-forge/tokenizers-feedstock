@@ -1,4 +1,3 @@
-{% set tests_to_skip = "_not_a_real_test" %}
 {% set version = "1.0.0" %}
 
 package:
@@ -8,8 +7,6 @@ package:
 source:
   url: https://github.com/huggingface/tokenizers/archive/refs/tags/v{{ version }}.tar.gz
   sha256: 5c1a69a4fcee9e776827a6f576da8c79ca97bc8ff720f1f35102c39334c80749
-  patches:
-    - patches/0001-don-t-fork-on-windows.patch  # [win]
 
 build:
   number: 0
@@ -64,29 +61,21 @@ test:
     - tokenizers.normalizers
     - tokenizers.pre_tokenizers
     - tokenizers.processors
-    - tokenizers.trainers
-    - tokenizers.implementations
+    - tokenizers.piece_normalizers
   requires:
     - pip
     - pytest
-    - pytest-asyncio
-    - datasets >=4.4.0
     - numpy *
-    - requests
-    - curl *
   source_files:
     - bindings/python/tests
   commands:
     - pip check
     # upstream requires running the tests from this directory
     - cd bindings/python
+    # fetch the test fixtures, see the Makefile's `test-data` target
+    - {{ PYTHON }} -c "from huggingface_hub import hf_hub_download; files = ['gpt2.json', 'bert-wiki.json', 'tokenizer-wiki.json', 'llama-3-tokenizer.json', 'albert-base-v1-tokenizer.json']; [hf_hub_download(repo_id='hf-internal-testing/tokenizers-test-data', repo_type='dataset', filename=f, local_dir='data') for f in files]"
     # adapted from https://github.com/huggingface/tokenizers/blob/master/bindings/python/Makefile
-    - mkdir data
-    - curl https://norvig.com/big.txt > data/big.txt
-    {% set tests_to_skip = "_not_a_real_test" %}
-    # windows and expectation of forking -> not gonna happen
-    {% set tests_to_skip = tests_to_skip + " or with_parallelism" %}  # [win]
-    - pytest -v tests -k "not ({{ tests_to_skip }})"
+    - pytest -v tests
 
 about:
   home: https://pypi.org/project/tokenizers/
