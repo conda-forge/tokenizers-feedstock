@@ -75,7 +75,8 @@ test:
     # fetch the test fixtures, see the Makefile's `test-data` target
     - python -c "from huggingface_hub import hf_hub_download; files = ['gpt2.json', 'bert-wiki.json', 'tokenizer-wiki.json', 'llama-3-tokenizer.json', 'albert-base-v1-tokenizer.json']; [hf_hub_download(repo_id='hf-internal-testing/tokenizers-test-data', repo_type='dataset', filename=f, local_dir='data') for f in files]"
     # adapted from https://github.com/huggingface/tokenizers/blob/master/bindings/python/Makefile
-    - pytest -v tests
+    # -X utf8: test_generated_components.py is not readable with the windows default codepage
+    - python -X utf8 -m pytest -v tests
 
 about:
   home: https://pypi.org/project/tokenizers/
