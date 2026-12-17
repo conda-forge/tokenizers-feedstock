@@ -9,7 +9,7 @@ source:
   sha256: 5c1a69a4fcee9e776827a6f576da8c79ca97bc8ff720f1f35102c39334c80749
 
 build:
-  number: 0
+  number: 1
   # no pyarrow builds for riscv + nogil
   skip: true  # [riscv64 and is_freethreading]
   missing_dso_whitelist:
