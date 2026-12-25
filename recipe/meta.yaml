@@ -1,4 +1,4 @@
-{% set version = "1.0.0" %}
+{% set version = "1.0.1" %}
 
 package:
   name: tokenizers
@@ -6,10 +6,10 @@ package:
 
 source:
   url: https://github.com/huggingface/tokenizers/archive/refs/tags/v{{ version }}.tar.gz
-  sha256: 5c1a69a4fcee9e776827a6f576da8c79ca97bc8ff720f1f35102c39334c80749
+  sha256: 6dc5738cc23d1ca13034e50cd2c7d8c3d272340ea60bb84ca8dfa1e5ca4aca55
 
 build:
-  number: 1
+  number: 0
   # no pyarrow builds for riscv + nogil
   skip: true  # [riscv64 and is_freethreading]
   missing_dso_whitelist:
@@ -73,7 +73,8 @@ test:
     # upstream requires running the tests from this directory
     - cd bindings/python
     # fetch the test fixtures, see the Makefile's `test-data` target
-    - python -c "from huggingface_hub import hf_hub_download; files = ['gpt2.json', 'bert-wiki.json', 'tokenizer-wiki.json', 'llama-3-tokenizer.json', 'albert-base-v1-tokenizer.json']; [hf_hub_download(repo_id='hf-internal-testing/tokenizers-test-data', repo_type='dataset', filename=f, local_dir='data') for f in files]"
+    - python -c "from huggingface_hub import hf_hub_download; files = ['gpt2.json', 'bert-wiki.json', 'tokenizer-wiki.json', 'llama-3-tokenizer.json', 'albert-base-v1-tokenizer.json']; [hf_hub_download(repo_id='hf-internal-testing/tokenizers-test-data', repo_type='dataset', filename=f, local_dir='data') for f in 
+      files]"
     # adapted from https://github.com/huggingface/tokenizers/blob/master/bindings/python/Makefile
     # -X utf8: test_generated_components.py is not readable with the windows default codepage
     - python -X utf8 -m pytest -v tests
